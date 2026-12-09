@@ -1,0 +1,123 @@
+ENT-R1#show running-config
+Building configuration...
+
+Current configuration : 1754 bytes
+!
+version 15.1
+no service timestamps log datetime msec
+no service timestamps debug datetime msec
+no service password-encryption
+!
+hostname ENT-R1
+!
+!
+!
+!
+ip dhcp excluded-address 192.168.10.1
+ip dhcp excluded-address 192.168.10.65
+ip dhcp excluded-address 192.168.10.97 192.168.10.98
+!
+ip dhcp pool HR-POOL
+ network 192.168.10.0 255.255.255.192
+ default-router 192.168.10.1
+ip dhcp pool FINANCE-POOL
+ network 192.168.10.64 255.255.255.224
+ default-router 192.168.10.65
+ip dhcp pool IT-POOL
+ network 192.168.10.96 255.255.255.240
+ default-router 192.168.10.97
+!
+!
+!
+ip cef
+no ipv6 cef
+!
+!
+!
+!
+license udi pid CISCO2911/K9 sn FTX1524EV7Z-
+!
+!
+!
+!
+!
+!
+!
+!
+!
+!
+!
+no ip domain-lookup
+!
+!
+spanning-tree mode pvst
+!
+!
+!
+!
+!
+!
+interface GigabitEthernet0/0
+ no ip address
+ duplex auto
+ speed auto
+!
+interface GigabitEthernet0/0.10
+ description HR-GATEWAY
+ encapsulation dot1Q 10
+ ip address 192.168.10.1 255.255.255.192
+ ip access-group HR-ACL in
+!
+interface GigabitEthernet0/0.20
+ description FINANCE-GATEWAY
+ encapsulation dot1Q 20
+ ip address 192.168.10.65 255.255.255.224
+ ip access-group FINANCE-ACL in
+!
+interface GigabitEthernet0/0.30
+ description IT-GATEWAY
+ encapsulation dot1Q 30
+ ip address 192.168.10.97 255.255.255.240
+!
+interface GigabitEthernet0/1
+ no ip address
+ duplex auto
+ speed auto
+ shutdown
+!
+interface GigabitEthernet0/2
+ no ip address
+ duplex auto
+ speed auto
+ shutdown
+!
+interface Vlan1
+ no ip address
+ shutdown
+!
+ip classless
+!
+ip flow-export version 9
+!
+!
+ip access-list extended HR-ACL
+ deny ip 192.168.10.0 0.0.0.63 192.168.10.64 0.0.0.31
+ permit ip any any
+ip access-list extended FINANCE-ACL
+ deny ip 192.168.10.64 0.0.0.31 192.168.10.0 0.0.0.63
+ permit ip any any
+!
+!
+!
+!
+!
+line con 0
+!
+line aux 0
+!
+line vty 0 4
+ login
+!
+!
+!
+end
